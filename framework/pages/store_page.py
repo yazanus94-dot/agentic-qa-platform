@@ -18,7 +18,7 @@ class StorePage(BasePage):
 
     def get_product_price(self, product_name: str) -> str:
         product = self.get_product(product_name)
-        return product.locator(".price").inner_text()
+        return product.locator(".price").inner_text().strip().splitlines()[0].strip()
 
     def get_product_stock_status(self, product_name: str) -> str:
         product = self.get_product(product_name)
