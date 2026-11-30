@@ -56,9 +56,9 @@ class CartPage(BasePage):
     def get_item_total(self, product_name: str) -> str:
         item = self.get_cart_item(product_name)
 
-        return item.locator(".cart-line-total").inner_text()
+        return item.locator(".cart-line-total").inner_text().strip().splitlines()[0].strip()
 
     def get_cart_total(self) -> str:
         return self.cart_dialog.locator(
             ".cart-footer .button-amount"
-        ).inner_text()
+        ).inner_text().strip().splitlines()[0].strip()
